@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+model/*.pkl
+model/metrics.json
+docs/confusion_matrix.png
+.DS_Store
+.streamlit/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Python environments
+venv/
+.venv/
+env/
+
+# Large trained models
+*.h5
+*.keras
+*.onnx

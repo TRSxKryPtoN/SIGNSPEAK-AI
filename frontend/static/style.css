@@ -1,0 +1,190 @@
+:root {
+  --bg: #0b1020;
+  --panel: #131a2e;
+  --panel-2: #1b2340;
+  --line: #27304f;
+  --text: #e8ecf8;
+  --muted: #8b96b8;
+  --accent: #4ade80;
+  --accent-2: #38bdf8;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 20% -10%, #1a2344 0%, var(--bg) 60%);
+  color: var(--text);
+  font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* ---------- header ---------- */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 16, 32, .75);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 10;
+}
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.brand h1 { font-size: 20px; margin: 0; letter-spacing: -.2px; }
+.brand .tag { color: var(--muted); font-size: 13px; }
+.dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 12px var(--accent);
+  align-self: center;
+}
+.status { display: flex; gap: 8px; }
+.badge {
+  font-size: 12px; padding: 4px 10px; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);
+  white-space: nowrap;
+}
+.badge-ok { color: #052e16; background: var(--accent); border-color: var(--accent); }
+.badge-warn { color: #3a2a00; background: var(--warn); border-color: var(--warn); }
+.badge-err { color: #450a0a; background: var(--danger); border-color: var(--danger); }
+
+/* ---------- layout ---------- */
+main {
+  max-width: 1100px; margin: 0 auto; padding: 24px;
+  display: grid; gap: 20px;
+}
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 18px 20px;
+}
+.panel h2 { font-size: 15px; margin: 0 0 12px; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); }
+.camera-panel { padding: 18px; }
+.hint { color: var(--muted); font-size: 13px; margin: -4px 0 14px; }
+code { background: var(--panel-2); padding: 1px 6px; border-radius: 6px; font-size: 12px; }
+
+/* ---------- camera stage ---------- */
+.stage {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  background: #06091a; border-radius: 12px; overflow: hidden;
+}
+.stage video, .stage canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scaleX(-1);
+}
+.stage-msg {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--muted); font-size: 15px; text-align: center; padding: 20px;
+}
+/* `display: grid` above beats the browser's default rule for [hidden],
+   so without this the loading message stays on screen over the live video. */
+.stage-msg[hidden] { display: none; }
+.readout {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(6,9,26,.95), rgba(6,9,26,0));
+  padding: 28px 18px 14px;
+}
+.readout-main { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.readout-main span { font-size: 30px; font-weight: 650; letter-spacing: -.5px; }
+.readout-main small { color: var(--muted); font-size: 13px; }
+.readout-sub {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 6px; font-size: 12px; color: var(--muted);
+}
+.pill {
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--line);
+}
+
+/* ---------- meters ---------- */
+.meter {
+  height: 6px; border-radius: 999px; background: var(--panel-2);
+  overflow: hidden; margin-top: 8px;
+}
+.meter-lg { height: 10px; margin: 12px 0; }
+.meter-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width .12s linear;
+}
+
+/* ---------- controls ---------- */
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-top: 14px;
+}
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  padding: 9px 16px; border-radius: 10px; font-size: 14px; cursor: pointer;
+  transition: .15s;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent-2); transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  color: #04121f; border: none; font-weight: 600;
+}
+.btn-ghost { background: transparent; }
+.input {
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+  padding: 9px 12px; border-radius: 10px; font-size: 14px; min-width: 190px;
+}
+.input-sm { min-width: 90px; width: 90px; }
+.field {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted);
+}
+.field input[type=range] { width: 110px; accent-color: var(--accent); }
+.field output { min-width: 32px; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- sentence ---------- */
+.sentence {
+  min-height: 72px; background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 18px;
+  font-size: 24px; letter-spacing: .5px; word-break: break-word;
+}
+.sentence:empty::before { content: "Your signed text appears here…"; color: var(--muted); font-size: 15px; }
+
+/* ---------- dataset ---------- */
+.msg { font-size: 13px; color: var(--muted); min-height: 20px; margin-top: 4px; }
+.msg.ok { color: var(--accent); }
+.msg.err { color: var(--danger); }
+.dataset { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 5px 12px; font-size: 13px;
+}
+.chip b { font-variant-numeric: tabular-nums; color: var(--accent); }
+
+/* ---------- guide ---------- */
+.guide-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px; margin-bottom: 18px;
+}
+.guide-group {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); margin: 4px 0 10px;
+}
+.guide-group span {
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 1px 8px; letter-spacing: 0;
+}
+.guide-item {
+  background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px;
+}
+.guide-item strong { display: block; font-size: 14px; }
+.guide-item span { color: var(--muted); font-size: 12px; }
+
+footer {
+  max-width: 1100px; margin: 0 auto; padding: 8px 24px 40px;
+  color: var(--muted); font-size: 12px; text-align: center;
+}
+
+@media (max-width: 640px) {
+  main { padding: 14px; }
+  .readout-main span { font-size: 24px; }
+}

@@ -1,0 +1,21 @@
+# SignSpeak AI — Python dependencies
+# Use Python 3.9–3.11: MediaPipe wheels are often unavailable on 3.12+,
+# which is the most common install failure on this project.
+
+# --- web API ---
+Flask==3.0.3
+
+# --- machine learning ---
+scikit-learn==1.5.2
+pandas==2.2.3
+numpy==1.26.4
+joblib==1.4.2
+
+# --- dashboard & plots ---
+streamlit==1.39.0
+matplotlib==3.9.2
+
+# --- Google libraries ---
+mediapipe==0.10.21      # hand landmark detection (desktop collector)
+gTTS==2.5.3             # Google Text-to-Speech for the spoken sentence
+opencv-python==4.10.0.84

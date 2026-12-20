@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SignSpeak AI — Sign Language Recognition</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>SignSpeak&nbsp;AI</h1>
+    <span class="tag">MediaPipe → Random Forest → Speech</span>
+  </div>
+  <div class="status">
+    <span id="modelBadge" class="badge badge-warn">checking…</span>
+    <span id="fpsBadge" class="badge">— FPS</span>
+  </div>
+</header>
+
+<main>
+  <!-- ---------------- camera ---------------- -->
+  <section class="panel camera-panel">
+    <div class="stage">
+      <video id="video" playsinline autoplay muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="stageMsg" class="stage-msg">Click <b>Start camera</b> to begin</div>
+      <div class="readout">
+        <div class="readout-main">
+          <span id="predLabel">—</span>
+          <small id="predMeaning"></small>
+        </div>
+        <div class="meter"><div id="predBar" class="meter-fill"></div></div>
+        <div class="readout-sub">
+          <span id="predConf">0%</span>
+          <span id="predSource" class="pill">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btnStart" class="btn btn-primary">Start camera</button>
+      <button id="btnStop" class="btn" disabled>Stop</button>
+      <label class="field">
+        Confidence
+        <input id="confThreshold" type="range" min="0.3" max="0.95" step="0.05" value="0.6" />
+        <output id="confOut">0.60</output>
+      </label>
+      <label class="field">
+        Stability
+        <input id="stability" type="range" min="3" max="25" step="1" value="10" />
+        <output id="stabOut">10</output>
+      </label>
+    </div>
+  </section>
+
+  <!-- ---------------- sentence ---------------- -->
+  <section class="panel">
+    <h2>Sentence</h2>
+    <div id="sentence" class="sentence" aria-live="polite"></div>
+    <div class="controls">
+      <button id="btnSpeak" class="btn btn-primary">🔊 Speak</button>
+      <button id="btnSpace" class="btn">Space</button>
+      <button id="btnBack" class="btn">⌫ Delete</button>
+      <button id="btnClear" class="btn btn-ghost">Clear</button>
+      <button id="btnCopy" class="btn btn-ghost">Copy</button>
+    </div>
+    <audio id="player" hidden></audio>
+  </section>
+
+  <!-- ---------------- data collection ---------------- -->
+  <section class="panel">
+    <h2>Collect training data</h2>
+    <p class="hint">
+      Hold a sign, give it a label and record. Samples go straight into
+      <code>data/landmarks.csv</code> through the API — the same dataset the
+      desktop collector and the dashboard use.
+    </p>
+    <div class="controls">
+      <input id="collectLabel" class="input" placeholder="label, e.g. A or hello" />
+      <input id="collectCount" class="input input-sm" type="number" min="10" max="1000" value="200" />
+      <button id="btnCollect" class="btn btn-primary">Record samples</button>
+      <button id="btnSuggest" class="btn btn-ghost" title="Fill the label from the geometric rule classifier">Suggest label</button>
+      <button id="btnTrain" class="btn">Retrain model</button>
+    </div>
+    <div id="collectBar" class="meter meter-lg" hidden><div id="collectFill" class="meter-fill"></div></div>
+    <div id="collectMsg" class="msg"></div>
+    <div id="datasetTable" class="dataset"></div>
+  </section>
+
+  <!-- ---------------- guide ---------------- -->
+  <section class="panel">
+    <h2>Sign guide</h2>
+    <p id="guideNote" class="hint"></p>
+    <div id="guide"></div>
+  </section>
+</main>
+
+<footer>
+  Hand landmarks by Google MediaPipe Tasks Vision · classification by a
+  scikit-learn Random Forest served over a Flask REST API · speech by Google TTS
+</footer>
+
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
