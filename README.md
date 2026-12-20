@@ -44,6 +44,12 @@ Every component normalises landmarks through the same `landmark_utils.py`, so
 samples collected in the browser, from the desktop collector or inspected in the
 dashboard are interchangeable.
 
+## Screenshots
+<img width="1365" height="631" alt="image" src="https://github.com/user-attachments/assets/6ed071b3-b05c-48c0-bd08-c2c0303a1722" />
+<img width="1357" height="632" alt="image" src="https://github.com/user-attachments/assets/519f9fc1-8346-4dfc-aff5-73ee6a580cda" />
+<img width="788" height="582" alt="image" src="https://github.com/user-attachments/assets/e2ad527e-fa75-4450-b16d-78cf2fdece11" />
+<img width="1038" height="543" alt="image" src="https://github.com/user-attachments/assets/cb9e7fd6-b3f1-466d-b3ef-dc260e9bf447" />
+
 ### Why landmarks instead of images
 
 The model classifies hand *geometry*, not pixels. MediaPipe supplies 21 joint
