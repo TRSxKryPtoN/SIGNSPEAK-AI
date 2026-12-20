@@ -219,4 +219,3 @@ dashboard/
 data/landmarks.csv    the dataset
 model/                sign_model.pkl + metrics.json (generated)
 docs/                 confusion_matrix.png (generated)
-```
